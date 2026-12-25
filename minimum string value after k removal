@@ -1,0 +1,47 @@
+class Solution {
+    int minValue(String s, int k) {
+        // code here
+        int l = s.length(); // find length of string
+
+               // if k is greater than length of string
+               // so reduced string will become 0
+               if (k >= l)
+                   return 0;
+
+               int MAX_CHAR = 26;
+
+               // Else find Frequency of each character and
+               // store in an array
+               int[] frequency = new int[MAX_CHAR];
+               for (int i = 0; i < l; i++)
+                   frequency[s.charAt(i) - 'a']++;
+
+               // Push each char frequency into a priority_queue
+               PriorityQueue<Integer> q
+                   = new PriorityQueue<>((a, b) -> b - a);
+               for (int i = 0; i < MAX_CHAR; i++)
+                   if (frequency[i] > 0)
+                       q.add(frequency[i]);
+
+               // Removal of k characters
+               while (k-- > 0) {
+                   // Get top element in priority_queue,
+                   // remove it. Decrement by 1 and again
+                   // push into priority_queue
+                   int temp = q.poll();
+                   temp = temp - 1;
+                   if (temp > 0)
+                       q.add(temp);
+               }
+
+               // After removal of k characters find sum
+               // of squares of string Value
+               int result = 0; // Initialize result
+               while (!q.isEmpty()) {
+                   int temp = q.poll();
+                   result += temp * temp;
+               }
+
+               return result;
+    }
+}
